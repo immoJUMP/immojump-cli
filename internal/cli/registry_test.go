@@ -380,7 +380,7 @@ func TestRegistryCoversDesignScope(t *testing.T) {
 		"auth":       {"login", "status"},
 		"context":    {"list", "current", "use", "delete"},
 		"contacts":   {"list", "get", "create", "update", "set-status", "delete", "activities", "immobilien"},
-		"immobilien": {"list", "search", "get", "create", "set-status", "patch", "delete", "contacts", "duplicate"},
+		"immobilien": {"list", "search", "get", "create", "set-status", "patch", "delete", "contacts", "duplicate", "stand"},
 		"units":      {"list", "list-org", "create", "update", "delete", "import", "fields-get", "fields-set"},
 		"activities": {"list", "get", "for-immobilie", "create", "update", "delete"},
 		"pipelines":  {"list", "create", "get", "update", "delete", "statuses", "add-status", "export", "import"},

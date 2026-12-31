@@ -393,6 +393,7 @@ Immobilien
 | `immobilien delete` | destructive | `DELETE /api/v2/immobilien/{id}` |
 | `immobilien contacts` | read | `GET /api/v2/immobilien/{id}/contacts` |
 | `immobilien duplicate` | write | `POST /api/v2/immobilien/{id}/duplicate` |
+| `immobilien stand` | read | `GET /api/immobilien/{id}/stand` |
 
 #### immobilien list
 
@@ -513,6 +514,22 @@ Immobilie duplizieren
   - `id` — ID der Immobilie
 - **Body:** `--body '<json>'`, `--body @datei` oder `--body -` (stdin), dazu `--set pfad=wert` (wiederholbar).
 - **Beispiel:** `immojump immobilien duplicate 5`
+
+#### immobilien stand
+
+Stand der Dinge zu einer Immobilie: Kernsatz, Punkte mit Quellen, offene Zusagen, Neues seit dem letzten Besuch
+
+- **Aufruf:** `immojump immobilien stand <id>`
+- **Endpoint:** `GET /api/immobilien/{id}/stand`
+- **Risk:** `read`
+- **Argumente:**
+  - `id` — ID der Immobilie
+- **Details:**
+  - Antwortet auf „Wie ist der Stand bei Objekt X?“. Ergänzend: `activities for-immobilie` (alle Aktivitäten), `intelligence get` (Chancen, Risiken, nächste Schritte).
+  - `{"aktiv": false}`: für diese Organisation nicht freigeschaltet oder kein Zugriff. `stand: null` mit `in_arbeit: true`: wird gerade erstellt, später erneut abrufen. Beides ist Exit 0, der Grund steht als Warnzeile auf stderr.
+  - `neu_seit_besuch` nennt höchstens fünf neue Einträge seit dem letzten Besuch in immoJUMP (`anzahl` zählt alle), `variante` ist ankauf oder bestand; ältere Server liefern beide Felder nicht. Der Abruf zählt nicht als Besuch.
+  - `--table` gibt statt JSON einen lesbaren Text aus.
+- **Beispiel:** `immojump immobilien stand 5`
 
 ### units
 

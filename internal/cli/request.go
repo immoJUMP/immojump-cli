@@ -33,6 +33,7 @@ var unsupportedGlobals = map[string][]string{
 	SpecialDocumentsAnalyzeAll: {"q", "set", "body"},
 	SpecialUnitsFieldsGet:      {"q", "set", "body"},
 	SpecialUnitsFieldsSet:      {"q", "set", "body"},
+	SpecialImmobilienStand:     {"q", "set", "body"},
 	SpecialAuthLogin:           {"q", "set", "body"},
 	SpecialAuthStatus:          {"q", "set", "body"},
 	SpecialContextList:         {"q", "set", "body"},

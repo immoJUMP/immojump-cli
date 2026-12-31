@@ -68,6 +68,7 @@ func TestCommandRequestTable(t *testing.T) {
 		{name: "immobilien contacts", args: []string{"immobilien", "contacts", "5"}, method: "GET", path: "/api/v2/immobilien/5/contacts"},
 		{name: "immobilien duplicate", args: []string{"immobilien", "duplicate", "5"},
 			method: "POST", path: "/api/v2/immobilien/5/duplicate", body: `{}`},
+		{name: "immobilien stand", args: []string{"immobilien", "stand", "5"}, method: "GET", path: "/api/immobilien/5/stand"},
 
 		{name: "intelligence get", args: []string{"intelligence", "get", "5"}, method: "GET", path: "/api/immobilien/5/intelligence"},
 		{name: "intelligence analyze", args: []string{"intelligence", "analyze", "5"}, method: "POST", path: "/api/immobilien/5/intelligence/analyze", body: `{}`},
