@@ -61,6 +61,7 @@ const (
 	SpecialDocumentsAnalyzeAll = "documents-analyze-all"
 	SpecialUnitsFieldsGet      = "units-fields-get"
 	SpecialUnitsFieldsSet      = "units-fields-set"
+	SpecialImmobilienStand     = "immobilien-stand"
 )
 
 // APIRiskRule erklärt, wie der Escape-Hatch sein Risk-Level bekommt. Der Text
@@ -658,6 +659,21 @@ var Registry = []Spec{
 		Summary: "Immobilie duplizieren", Method: "POST", Path: "/api/v2/immobilien/{id}/duplicate",
 		Args:    idArg("ID der Immobilie"),
 		Example: "immojump immobilien duplicate 5",
+	},
+	{
+		// Bewusst der einzige Stand-Befehl: POST …/stand/gesehen setzte den
+		// Besuch des Nutzers zurück, „Einsprechen“ braucht seine Kontrolle.
+		Resource: "immobilien", Verb: "stand", Risk: RiskRead, Special: SpecialImmobilienStand,
+		Summary: "Stand der Dinge zu einer Immobilie: Kernsatz, Punkte mit Quellen, offene Zusagen, Neues seit dem letzten Besuch",
+		Method:  "GET", Path: "/api/immobilien/{id}/stand",
+		Args: idArg("ID der Immobilie"),
+		Notes: []string{
+			"Antwortet auf „Wie ist der Stand bei Objekt X?“. Ergänzend: `activities for-immobilie` (alle Aktivitäten), `intelligence get` (Chancen, Risiken, nächste Schritte).",
+			"`{\"aktiv\": false}`: für diese Organisation nicht freigeschaltet oder kein Zugriff. `stand: null` mit `in_arbeit: true`: wird gerade erstellt, später erneut abrufen. Beides ist Exit 0, der Grund steht als Warnzeile auf stderr.",
+			"`neu_seit_besuch` nennt höchstens fünf neue Einträge seit dem letzten Besuch in immoJUMP (`anzahl` zählt alle), `variante` ist ankauf oder bestand; ältere Server liefern beide Felder nicht. Der Abruf zählt nicht als Besuch.",
+			"`--table` gibt statt JSON einen lesbaren Text aus.",
+		},
+		Example: "immojump immobilien stand 5",
 	},
 
 	{Resource: "intelligence", Verb: "get", Method: "GET", Path: "/api/immobilien/{id}/intelligence", Args: idArg("ID der Immobilie"), Risk: RiskRead, Summary: "Suchprofil, Unterlagen, Chancen, Risiken und nächste Schritte laden", Example: "immojump intelligence get 5"},

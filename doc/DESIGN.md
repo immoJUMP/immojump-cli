@@ -488,7 +488,13 @@ Spiegel des MCP-Standard-Tiers plus das neue Freigabe-Feature:
 - `auth` login/status (kompakt, `--full` für die vollständige Antwort),
   `context` list/use/current/delete
 - `contacts` list/get/create/update/set-status/delete/activities/immobilien
-- `immobilien` list/search/get/create/set-status/patch/delete/contacts/duplicate
+- `immobilien` list/search/get/create/set-status/patch/delete/contacts/duplicate/stand
+  — `stand` liest den „Stand der Dinge“ (`/api/immobilien/<id>/stand`). Ohne
+  Stand (nicht freigeschaltet, in Arbeit, zu wenig Einträge) bleibt es bei
+  Exit 0, der Grund steht als Hinweis auf stderr: Das Backend antwortet mit
+  200, Exit 5 heißt 404. `--table` gibt Text statt einer Tabelle aus.
+  Schreibende Stand-Routen gibt es hier bewusst nicht — `…/stand/gesehen`
+  setzte den Besuch des Nutzers zurück
 - `units` list/list-org/create/update/delete/import — die Listen mit Filtern
   (`--type`, `--vacant`, `--extern-id`), `--limit`/`--offset` und `--all`;
   fields-get/fields-set für eigene Feldwerte vieler Einheiten (siehe unten)

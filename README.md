@@ -315,6 +315,26 @@ immojump documents upload expose.pdf --immobilie-id 5
 `immojump schema` liefert dieselbe Information maschinenlesbar — inklusive
 Risk-Level, Argumenten, Flags und der Exit-Code-Tabelle.
 
+### „Wie ist der Stand bei …?“
+
+`immobilien stand` liefert die Zusammenfassung einer Immobilie: Kernsatz, Punkte
+mit Quellen, offene Zusagen und was seit deinem letzten Besuch neu ist.
+
+```bash
+ID=$(immojump immobilien search -q search="Musterweg 1" --fields items.id | jq -r '.items[0].id')
+immojump immobilien stand "$ID"           # JSON
+immojump immobilien stand "$ID" --table   # lesbarer Text
+```
+
+Der Befehl liest nur; der Abruf zählt nicht als Besuch. Gibt es keinen Stand,
+bleibt der Exit-Code `0`, und ein Hinweis auf stderr sagt, warum:
+
+| Antwort                             | Bedeutung                                                      |
+| ----------------------------------- | -------------------------------------------------------------- |
+| `{"aktiv":false}`                   | für diese Organisation nicht freigeschaltet oder kein Zugriff  |
+| `"stand":null,"in_arbeit":true`     | wird gerade erstellt, später erneut abrufen                    |
+| `"stand":null,"in_arbeit":false`    | noch keine Zusammenfassung, z. B. zu wenig Einträge            |
+
 ### Vollständiges Beispiel: Unterlagen für die Bank freigeben
 
 Eine Immobilie plus zwei Dokumente in einem passwortgeschützten Link

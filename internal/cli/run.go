@@ -799,7 +799,11 @@ func (r *runner) runHTTP(spec Spec, args []string, flags *flagValues) int {
 	if err != nil {
 		return r.fail(err)
 	}
-	if err := r.render(response.Body, response.ContentType, flags); err != nil {
+	render := r.render
+	if spec.Special == SpecialImmobilienStand {
+		render = r.renderStand
+	}
+	if err := render(response.Body, response.ContentType, flags); err != nil {
 		return r.fail(err)
 	}
 	return 0
