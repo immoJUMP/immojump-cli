@@ -670,7 +670,7 @@ var Registry = []Spec{
 		Notes: []string{
 			"Antwortet auf „Wie ist der Stand bei Objekt X?“. Ergänzend: `activities for-immobilie` (alle Aktivitäten), `intelligence get` (Chancen, Risiken, nächste Schritte).",
 			"`{\"aktiv\": false}`: für diese Organisation nicht freigeschaltet oder kein Zugriff. `stand: null` mit `in_arbeit: true`: wird gerade erstellt, später erneut abrufen. Beides ist Exit 0, der Grund steht als Warnzeile auf stderr.",
-			"`neu_seit_besuch` nennt höchstens fünf neue Einträge seit dem letzten Besuch in immoJUMP (`anzahl` zählt alle), `variante` ist ankauf oder bestand; ältere Server liefern beide Felder nicht. Der Abruf zählt nicht als Besuch.",
+			"`neu_seit_besuch` nennt höchstens fünf neue Einträge seit dem letzten Besuch in immoJUMP (`anzahl` zählt alle), `variante` ist ankauf oder bestand; ältere Server liefern beide Felder nicht. Der Abruf zählt nicht als Besuch. Hat ein Objekt genug Verlauf, aber noch keinen Stand, merkt der erste Abruf eine Zusammenfassung vor (begrenzt je Organisation und Tag); später erneut abrufen.",
 			"`--table` gibt statt JSON einen lesbaren Text aus.",
 		},
 		Example: "immojump immobilien stand 5",

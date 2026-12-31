@@ -326,7 +326,9 @@ immojump immobilien stand "$ID"           # JSON
 immojump immobilien stand "$ID" --table   # lesbarer Text
 ```
 
-Der Befehl liest nur; der Abruf zählt nicht als Besuch. Gibt es keinen Stand,
+Der Befehl liest nur; der Abruf zählt nicht als Besuch. Hat ein Objekt genug
+Verlauf, aber noch keinen Stand, merkt der erste Abruf eine Zusammenfassung vor;
+später erneut abrufen. Gibt es keinen Stand,
 bleibt der Exit-Code `0`, und ein Hinweis auf stderr sagt, warum:
 
 | Antwort                             | Bedeutung                                                      |
